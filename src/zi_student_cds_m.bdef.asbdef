@@ -1,0 +1,56 @@
+managed implementation in class zbp_i_student_cds_m unique;
+strict ( 2 );
+
+define behavior for ZI_STUDENT_CDS_M alias Student
+persistent table zstudent_t_m
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) StudentId;
+  association _Registration { create; }
+
+
+ determination setCreatedAt on modify { create; }
+
+validation Validate_name on save { field Name; create; update; }
+
+
+  mapping for zstudent_t_m
+    {
+      StudentId     = student_id;
+      Name          = name;
+      Email         = email;
+      CreatedAt     = created_at;
+      LastChangedAt = last_changed_at;
+    }
+}
+
+define behavior for ZI_REGI_CDS_M //alias <alias_name>
+persistent table zregi_t_m
+lock dependent by _Student
+authorization dependent by _Student
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) RegId;
+  field ( readonly : update ) StudentId;
+  association _Student;
+
+  mapping for zregi_t_m
+    {
+      RegId     = reg_id;
+      StudentId = student_id;
+      CourseId  = course_id;
+      RegDate   = reg_date;
+      Status    = status;
+    }
+
+field ( readonly ) CourseName, Credits;
+}

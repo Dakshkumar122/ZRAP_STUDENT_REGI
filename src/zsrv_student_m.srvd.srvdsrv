@@ -1,0 +1,6 @@
+@EndUserText.label: 'service definition for student'
+define service ZSRV_STUDENT_M {
+  expose ZI_STUDENT_CDS_M;
+  expose ZI_REGI_CDS_M;
+  expose ZI_COURSE_CDS_M;
+}

@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Registration',
+    typeNamePlural: 'Registrations',
+    title: {
+        type: #STANDARD,
+        label: 'Registration',
+        value: 'RegId'
+
+    }
+
+}
+annotate view ZI_REGI_CDS_M with
+{
+
+  @UI.facet: [{
+      id: 'RegId',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'Registrations',
+      type: #IDENTIFICATION_REFERENCE
+
+  },  
+  { 
+      id: 'CourseInfo',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 20,
+      targetQualifier: 'CourseDetails',
+      label: 'Course Details' 
+      }
+
+  ]
+
+
+
+
+  @UI.lineItem: [{ position : 10, label: 'RegistrationId'}]
+  @UI.identification: [{position: 10, label: 'RegistrationId'}]
+  RegId;
+  @UI.hidden: true
+  StudentId;
+  @UI.lineItem: [{ position : 30, label: 'CourseId'}]
+  @UI.identification: [{position: 30, label: 'CourseId'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+        name: 'ZI_COURSE_CDS_M',
+        element: 'CourseId'
+    }
+  }]
+  CourseId;
+  @UI.lineItem: [{ position : 40, label: 'RegDate'}]
+  @UI.identification: [{position: 40, label: 'RegDate'}]
+  RegDate;
+  @UI.lineItem: [{ position : 40, label: 'Status'}]
+  @UI.identification: [{position: 40, label: 'Status'}]
+  @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'ZVH_REGI_STATUS',
+          element: 'Vlaue'
+      },
+      additionalBinding: [{
+           localElement: 'Status',
+           element: 'Vlaue'
+  }]
+  }]
+  Status;
+  @UI.lineItem: [{ position : 50, label: 'CourseName'}]
+  @UI.identification: [{position: 50, label: 'CourseName',qualifier: 'CourseDetails'}]
+  CourseName;
+  @UI.lineItem: [{ position : 60, label: 'Credits'}]
+  @UI.identification: [{position: 60, label: 'Credits',qualifier: 'CourseDetails'}]
+  Credits;
+
+}

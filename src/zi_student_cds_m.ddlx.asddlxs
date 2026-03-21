@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Student',
+    typeNamePlural: 'Students',
+    title: {
+        type: #STANDARD,
+        label: 'Name',
+        value: 'Name'
+
+    }
+
+}
+annotate entity ZI_STUDENT_CDS_M with
+{
+  @UI.facet: [{
+      id: 'Name',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'Student',
+      type: #IDENTIFICATION_REFERENCE
+
+  },
+  {
+      id: 'RegId',
+      purpose: #STANDARD,
+      position: 20,
+      label: 'Registration',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Registration'
+  }
+  ]
+
+  @UI.lineItem: [{position: 10, label: 'StudentId' }]
+  @UI.identification: [{position: 10, label: 'StudentId'}]
+
+  StudentId;
+  @UI.lineItem: [{position: 20, label: 'Name' }]
+  @UI.identification: [{position: 20, label: 'Name' }]
+  @UI.selectionField: [{position: 10}]
+    @Consumption.valueHelpDefinition: [{entity: { 
+      name: 'ZI_REGI_CDS_M',
+      element: 'RegId'
+  } }]
+  Name;
+  @UI.lineItem: [{position: 30, label: 'Email' }]
+  @UI.identification: [{position: 30, label: 'Email'}]
+
+  Email;
+
+  @UI.lineItem: [{position: 40, label: 'CreateAt' }]
+  @UI.identification: [{position: 40, label: 'CreateAt' }]
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedAt;
+
+
+}
